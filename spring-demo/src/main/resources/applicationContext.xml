@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- 开启注解扫描 -->
+    <context:component-scan base-package="com.demo"/>
+
+    <!-- ========== 三种实例化方式 ========== -->
+    <!-- 1. 无参构造 -->
+    <bean id="bookService" class="com.demo.service.BookService"/>
+
+    <!-- 1.1 有参构造 -->
+    <bean id="bookServiceWithParam" class="com.demo.service.BookService">
+        <constructor-arg name="bookId" value="1001"/>
+    </bean>
+
+    <!-- 2. 静态工厂 -->
+    <bean id="userService" class="com.demo.factory.BeanFactory" factory-method="getUserService"/>
+
+    <!-- 3. 实例工厂 -->
+    <bean id="beanFactory" class="com.demo.factory.BeanFactory"/>
+    <bean id="categoryService" factory-bean="beanFactory" factory-method="getCategoryService"/>
+
+    <!-- ========== 作用范围测试 ========== -->
+    <bean id="bookServiceSingleton" class="com.demo.service.BookService" scope="singleton"/>
+    <bean id="bookServicePrototype" class="com.demo.service.BookService" scope="prototype"/>
+
+    <!-- ========== 属性注入 ========== -->
+    <!-- 构造注入 -->
+    <bean id="book1" class="com.demo.vo.Book">
+        <constructor-arg name="id" value="1"/>
+        <constructor-arg name="name" value="Java编程思想"/>
+        <constructor-arg name="price" value="108.0"/>
+    </bean>
+
+    <!-- Setter注入 -->
+    <bean id="book2" class="com.demo.vo.Book">
+        <property name="id" value="2"/>
+        <property name="name" value="Spring实战"/>
+        <property name="price" value="79.0"/>
+    </bean>
+
+    <!-- ========== 依赖注入 ========== -->
+    <bean id="bookDao" class="com.demo.dao.BookDao"/>
+
+    <bean id="bookServiceWithDI" class="com.demo.service.BookService">
+        <property name="bookDao" ref="bookDao"/>
+    </bean>
+
+</beans>
